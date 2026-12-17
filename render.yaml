@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: learnloop-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - { key: PYTHON_VERSION, value: 3.12.8 }
+      - { key: ENVIRONMENT, value: production }
+      - { key: DEMO_MODE, value: "false" }
+      - { key: JWT_SECRET, generateValue: true }
+      - { key: GEMINI_API_KEY, sync: false }
+      - { key: GROQ_API_KEY, sync: false }
+      - { key: GROQ_MODEL, value: openai/gpt-oss-20b }
+      - { key: ONLINECOMPILER_API_KEY, sync: false }
+      - { key: AI_MODE, value: gemini }
+      
+      - { key: DATABASE_URL, sync: false }
+      - { key: CORS_ORIGINS, sync: false }

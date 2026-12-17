@@ -1,0 +1,12 @@
+.env
+.env.local
+.jwt_secret
+*.db
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+node_modules/
+dist/
+backups/
+*.backup
