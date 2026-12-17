@@ -1,113 +1,252 @@
 # LearnLoop
-Learn. Remember. Explain. Repeat.
+### AI-Powered Personalized Learning & Coding Platform
 
-## Windows: one click
-1. Install Python 3.10+ (tick "Add python.exe to PATH") and Node.js 22.12+.
-2. Right-click the ZIP, **Extract All**, open the `LearnLoop` folder.
-3. Double-click `start_learnloop.bat`. The first run downloads packages; then the app opens at http://127.0.0.1:8000. Keep the window open; Ctrl+C stops it.
+**Learn. Remember. Explain. Repeat.**
 
-Also: `diagnose.bat` (finds setup problems), `backup_data.bat`, `restore_data.bat`.
+LearnLoop is an AI-powered learning platform that transforms the way students approach coding and technical learning. It combines intelligent coding assistance, personalized revision, structured note-taking, and interactive self-explanation into a unified learning environment.
 
-**Demo:** "Try the demo" on the sign-in page opens a temporary account with sample notes. It is separate from real accounts and deleted on logout (or after 24 hours, at the next demo start). Set `DEMO_MODE=false` to hide it.
+Rather than simply delivering solutions, LearnLoop focuses on helping learners understand concepts, develop problem-solving skills, retain knowledge, and become independent thinkers.
 
-**Backups:** saved in `backend/backups` (they contain your data; keep a copy elsewhere, never share). Close LearnLoop before restoring; your current data is saved first. SQLite only.
-Manual commands, inside `backend`: `python -m app.backup create | list | restore <file>`.
+---
 
-The manual steps below are for macOS/Linux or if you prefer two terminals.
+## Overview
 
-## 1. Install these once
-- **Python 3.10 or newer** from python.org (on Windows tick "Add Python to PATH").
-- **Node.js 22.12 or newer** from nodejs.org.
+Traditional coding platforms primarily focus on solving problems and evaluating submissions. However, understanding the logic behind a solution, remembering concepts, and explaining technical knowledge are equally important parts of learning.
 
-Unzip the project and open the `LearnLoop` folder. You need two terminal windows.
+LearnLoop addresses this gap through an integrated learning experience that encourages users to:
 
-## 2. Start the backend (terminal 1)
-Windows (PowerShell or Command Prompt):
+- Understand problems before writing code.
+- Learn through progressive AI-guided assistance.
+- Practice coding in an interactive environment.
+- Organize knowledge through structured notes.
+- Reinforce concepts using active recall and revision.
+- Evaluate understanding by explaining concepts to AI.
 
-    cd backend
-    python -m venv .venv
-    .venv\Scripts\activate
-    pip install -r requirements.txt
-    copy .env.example .env
-    uvicorn app.main:app --reload
+## Key Features
 
-macOS / Linux:
+### 1. AI Coding Mentor
+An intelligent coding assistant that supports learners throughout the problem-solving process.
 
-    cd backend
-    python3 -m venv .venv
-    source .venv/bin/activate
-    pip install -r requirements.txt
-    cp .env.example .env
-    uvicorn app.main:app --reload
+- Context-aware problem explanations.
+- Progressive hints to encourage independent thinking.
+- Code analysis and optimization suggestions.
+- Alternative approaches and solution comparisons.
+- Time and space complexity analysis.
+- Dry runs and edge-case discussions.
 
-Leave it running. Only copy `.env.example` the first time, or you will overwrite your settings.
+### 2. Interactive Coding Workspace
+A browser-based coding environment designed for hands-on practice.
 
-## 3. Start the website (terminal 2)
+- Integrated Monaco code editor.
+- Support for Python, C++, Java, and JavaScript.
+- Remote code execution through OnlineCompiler.
+- Custom standard input.
+- Expected-output comparison with execution results.
+- Save and manage problem-specific solutions.
 
-    cd frontend
-    npm install
-    npm run dev
+### 3. Smart Notebook
+A centralized knowledge-management system for coding practice.
 
-Open http://localhost:5173 and create an account.
+- Create notes for individual problems.
+- Automatically save notes.
+- Search and organize learning notes.
+- Edit and manage previously saved notes.
+- Access all notes from a dedicated notebook.
 
-One-window alternative: `npm run build` in `frontend`, start the backend, open http://localhost:8000.
+### 4. AI Revision Assistant
+An AI-powered revision system that helps learners retain technical knowledge.
 
-## Database
-Nothing to do: it is created or upgraded when the backend starts, and the 15 problems are added.
-To do it by hand: `python -m app.seed` (inside `backend`, with the environment activated).
+- Generate summaries from saved notes.
+- Explain difficult concepts.
+- Create revision questions and quizzes.
+- Practice active recall.
+- Receive feedback on answers.
 
-**Upgrading from an earlier LearnLoop version:** close the old app, copy `backend/learnloop.db` and `backend/.env` into the new folder. Also copy `backend/.jwt_secret` to stay signed in. Your data is kept.
+### 5. AI Teaching Partner
+An interactive learning experience based on the principle of learning by teaching.
 
-Developers: after changing `models.py`, run `alembic revision --autogenerate -m "describe change"`, review the new file in `migrations/versions`, restart, and update the version expected in `tests/test_database.py`.
+- Explain technical concepts in your own words.
+- Interact with AI through contextual questions.
+- Identify gaps in conceptual understanding.
+- Receive feedback based on your explanations.
+- Strengthen knowledge through active learning.
 
-## Turn on the AI (GEMINI_API_KEY)
-1. Get a key at https://aistudio.google.com/apikey (check Google's current limits and terms).
-2. Open `backend/.env` in Notepad and set `GEMINI_API_KEY=your-key` (the file is created on first start).
-3. Close LearnLoop and start it again.
-4. To check it, run inside `backend` with the environment activated: `python -m app.check_gemini`.
+### 6. Learning Progress & History
+Monitor learning activity and maintain consistency.
 
-Without a key, everything works except the AI features, which tell you a key is needed. If a request fails you see an error; mock replies are never substituted.
-For development only, `AI_MODE=mock` gives offline placeholders labelled "Mock · not AI".
-Notes, code and explanations are sent to Google when you use an AI feature.
+- Track coding problem progress.
+- View learning history.
+- Monitor completed and attempted problems.
+- Review previous learning activities.
 
-## Run all tests
+---
 
-    cd backend
-    python -m pytest                 # API, database, AI (mocked), all 15 problems, integration
-    cd ../frontend
-    npm test
-    npm run build
-    # optional full browser test, from the LearnLoop folder with the backend environment activated:
-    pip install playwright
-    playwright install chromium
-    python e2e/e2e_test.py           # run `npm run build` first
+## Technology Stack
 
-Java/C++ starter-code checks are skipped if `javac`/`g++` are not installed.
-To run backend tests on PostgreSQL set `TEST_DATABASE_URL` to an **empty throwaway database**: its tables are deleted.
-
-## Common errors
-| Problem | Fix |
+| Layer | Technologies |
 |---|---|
-| `python` is not recognised | Reinstall Python with "Add to PATH", or use `py` (Windows) / `python3`. |
-| PowerShell blocks `activate` | Run `Set-ExecutionPolicy -Scope Process RemoteSigned`, then activate again. |
-| `No module named app` / `uvicorn` not found | Be inside `backend` with the environment activated. |
-| "Cannot reach the server" in the website | Start the backend (terminal 1). |
-| Port 8000 or 5173 already in use | Close the other terminal running LearnLoop. |
-| "did not accept the key" | Copy the key again, with no spaces or quotes. |
-| "Model ... is unavailable" | Change `GEMINI_MODEL`, then run the check. |
-| "rate limit or quota" | Wait; Google's limit was reached. |
-| "Too many AI requests" | LearnLoop's own limit; see `AI_RATE_LIMIT`. |
-| No "Speak" button | Use Chrome or Edge; typing always works. |
+| Frontend | React, Vite, JavaScript |
+| UI & Styling | CSS, Lucide React |
+| Code Editor | Monaco Editor |
+| Backend | Python, FastAPI |
+| Database | SQLAlchemy, SQLite, PostgreSQL |
+| AI Integration | Google Gemini, Groq |
+| Code Execution | OnlineCompiler API |
+| Authentication | JWT |
+| Database Migrations | Alembic |
+| Testing | Pytest, Vitest |
+| Deployment | Vercel, Render |
+| Version Control | Git, GitHub |
 
-## Limits
-- **Code execution is not supported.** Your code is saved, never run. `app/services/sandbox.py` is only an empty interface for a future isolated sandbox.
-- Voice depends on your browser and microphone.
-- No email verification or password reset.
-- Rate limits are kept in memory per server process and reset on restart.
-- Assessments need 3 distinct explanations; each Gemini score must quote something you said. They are study guidance, not certification.
+---
 
-## Deployment (configuration included; never deployed or verified)
-- **Database:** Supabase or any PostgreSQL; set `DATABASE_URL`.
-- **Backend:** Render with `render.yaml`. Set `GEMINI_API_KEY`, `DATABASE_URL`, `CORS_ORIGINS`.
-- **Website:** Vercel or Cloudflare Pages, root `frontend`, build `npm run build`, output `dist`, set `VITE_API_URL`.
-- Free hosting may sleep or lose a local SQLite file, so use PostgreSQL online.
+## System Architecture
+
+```text
+                 LEARNLOOP
+                     |
+          +----------+----------+
+          |                     |
+      Frontend              Backend API
+      React + Vite          FastAPI
+          |                     |
+          |          +----------+----------+
+          |          |          |          |
+          |        AI Layer  Database  Execution
+          |          |          |          |
+          |       Gemini      SQLite    OnlineCompiler
+          |       Groq        PostgreSQL
+          |                     |
+          +----------+----------+
+                     |
+              Learning Experience
+```
+
+## Project Structure
+
+```text
+LearnLoop/
+│
+├── backend/
+│   ├── app/
+│   │   ├── routers/
+│   │   ├── services/
+│   │   ├── main.py
+│   │   ├── models.py
+│   │   ├── schemas.py
+│   │   └── config.py
+│   │
+│   ├── migrations/
+│   ├── tests/
+│   └── requirements.txt
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── App.jsx
+│   │   └── api.js
+│   │
+│   ├── package.json
+│   └── vercel.json
+│
+├── scripts/
+├── e2e/
+├── render.yaml
+└── start_learnloop.bat
+```
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3.12+
+- Node.js and npm
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/Archupola/LearnLoop.git
+cd LearnLoop
+```
+
+### 2. Configure the Backend
+
+Create the backend environment file:
+
+```powershell
+Copy-Item backend/.env.example backend/.env
+```
+
+Configure the required environment variables in `backend/.env`, including the AI provider, authentication, database, and code execution settings.
+
+### 3. Install Dependencies and Start
+
+On Windows, run the provided startup script:
+
+```powershell
+.\start_learnloop.bat
+```
+
+The script prepares the application environment, installs dependencies, initializes the database, builds the frontend, and starts the backend server.
+
+### 4. Access the Application
+
+Open your browser:
+
+**http://127.0.0.1:8000**
+
+---
+
+## Environment Configuration
+
+The application uses environment-based configuration for:
+
+- AI provider credentials and model selection.
+- Authentication and JWT security.
+- Database connectivity.
+- CORS configuration.
+- Remote code execution.
+
+Refer to the provided `.env.example` files for the configuration variables and their descriptions.
+
+## Current Development Status
+
+| Feature | Status |
+|---|---|
+| User authentication | Implemented |
+| AI Coding Mentor | Implemented |
+| Coding workspace | Implemented |
+| Multi-language code execution | Implemented |
+| Manual expected-output comparison | Implemented |
+| Smart Notebook | Implemented |
+| AI Revision Assistant | Implemented |
+| AI Teaching Partner | Implemented |
+| Learning progress tracking | Implemented |
+| Production deployment | In progress |
+
+## Future Enhancements
+
+- Automated sample and hidden test-case evaluation.
+- Enhanced personalized learning recommendations.
+- More programming language support.
+- Advanced learning analytics.
+- Improved AI-powered knowledge assessment.
+- Additional collaborative learning capabilities.
+
+---
+
+## Vision
+
+LearnLoop is built around a simple belief:
+
+**True learning is not about finding the right answer. It is about understanding why it is right.**
+
+By bringing coding practice, AI mentorship, revision, and self-explanation together, LearnLoop aims to create a more effective and engaging approach to technical learning.
+
+---
+
+**Built with a focus on learning, understanding, and continuous improvement.**
