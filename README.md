@@ -1,128 +1,240 @@
-# LearnLoop
+# 🚀 LearnLoop
+
 ### AI-Powered Personalized Learning & Coding Platform
 
-**Learn. Remember. Explain. Repeat.**
+<p align="center">
+  <strong>Learn. Remember. Explain. Repeat.</strong>
+</p>
 
-LearnLoop is an AI-powered learning platform that transforms the way students approach coding and technical learning. It combines intelligent coding assistance, personalized revision, structured note-taking, and interactive self-explanation into a unified learning environment.
+<p align="center">
+  An intelligent learning platform designed to help students understand concepts, practice coding, retain knowledge, and become independent problem solvers.
+</p>
 
-Rather than simply delivering solutions, LearnLoop focuses on helping learners understand concepts, develop problem-solving skills, retain knowledge, and become independent thinkers.
+<p align="center">
+  <img src="https://img.shields.io/badge/React-Frontend-61DAFB?logo=react" alt="React" />
+  <img src="https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/Python-Backend-3776AB?logo=python" alt="Python" />
+  <img src="https://img.shields.io/badge/AI-Gemini%20%7C%20Groq-8E75B2" alt="AI Gemini and Groq" />
+  <img src="https://img.shields.io/badge/Deployment-Vercel%20%7C%20Render-black" alt="Deployment" />
+</p>
+
+<p align="center">
+  🌐 <strong><a href="https://learnloop-murex-one.vercel.app">Live Demo</a></strong>
+  &nbsp; | &nbsp;
+  💻 <strong><a href="https://github.com/Archupola/LearnLoop">GitHub Repository</a></strong>
+</p>
 
 ---
 
-## Overview
+## 📌 About The Project
 
-Traditional coding platforms primarily focus on solving problems and evaluating submissions. However, understanding the logic behind a solution, remembering concepts, and explaining technical knowledge are equally important parts of learning.
+LearnLoop is an AI-powered personalized learning platform that brings coding practice, intelligent mentorship, knowledge management, and active revision together in one place.
 
-LearnLoop addresses this gap through an integrated learning experience that encourages users to:
+Traditional coding platforms primarily focus on helping users solve problems. LearnLoop goes a step further by focusing on **how users learn, understand, remember, and apply concepts**.
 
-- Understand problems before writing code.
-- Learn through progressive AI-guided assistance.
-- Practice coding in an interactive environment.
-- Organize knowledge through structured notes.
-- Reinforce concepts using active recall and revision.
-- Evaluate understanding by explaining concepts to AI.
+It encourages learners to explore different approaches, understand their code, document important concepts, explain their reasoning, and reinforce knowledge through continuous revision.
 
-## Key Features
+The platform is built around one simple idea:
 
-### 1. AI Coding Mentor
-An intelligent coding assistant that supports learners throughout the problem-solving process.
+**Don't just solve problems. Understand them.**
 
-- Context-aware problem explanations.
-- Progressive hints to encourage independent thinking.
-- Code analysis and optimization suggestions.
-- Alternative approaches and solution comparisons.
+## 🔍 Problem Statement
+
+Traditional coding platforms primarily focus on problem-solving and submission results, often overlooking the learning process behind each solution.
+
+Students face several challenges while developing programming skills:
+
+- **Dependence on ready-made solutions:** Learners may solve problems without fully understanding the underlying logic.
+- **Limited personalized guidance:** Generic explanations may not address individual doubts or specific learning gaps.
+- **Fragmented knowledge management:** Notes, coding approaches, and important concepts are scattered across different platforms.
+- **Poor knowledge retention:** Previously learned concepts are easily forgotten without structured revision.
+- **Lack of conceptual assessment:** Successfully solving a problem does not necessarily mean a learner can explain or independently apply the concept.
+- **Disconnected learning tools:** Coding practice, note-taking, revision, and self-assessment usually require separate platforms.
+
+**The fundamental problem is the gap between solving coding problems and developing lasting conceptual understanding and independent problem-solving skills.**
+
+## 💡 Our Solution
+
+LearnLoop bridges this gap by integrating AI-powered mentorship, interactive coding, structured note-taking, personalized revision, and self-explanation into a single learning platform.
+
+It introduces a continuous learning cycle:
+
+<p align="center">
+  <strong>Understand → Practice → Document → Revise → Explain</strong>
+</p>
+
+| Challenge | LearnLoop Solution |
+|---|---|
+| Dependence on ready-made solutions | AI Coding Mentor provides progressive hints and contextual explanations. |
+| Difficulty understanding code | Code analysis, dry runs, optimization suggestions, and complexity explanations. |
+| Scattered learning material | Smart Notebook organizes problem-specific notes in one place. |
+| Poor knowledge retention | AI Revision Assistant generates summaries, questions, and quizzes from saved notes. |
+| Difficulty evaluating understanding | AI Teaching Partner asks contextual questions and provides feedback on explanations. |
+| Disconnected learning tools | A unified platform combines coding, mentorship, notes, revision, and learning progress. |
+
+By bringing these capabilities together, LearnLoop encourages learners to move beyond simply finding the correct answer and develop the ability to understand, remember, explain, and independently apply technical concepts.
+
+## ✨ Key Features
+
+### 🤖 1. AI Coding Mentor
+
+- Context-aware explanations of coding problems.
+- Progressive hints to encourage independent problem-solving.
+- Code analysis and debugging assistance.
+- Optimization suggestions and alternative approaches.
 - Time and space complexity analysis.
-- Dry runs and edge-case discussions.
+- Dry runs and edge-case explanations.
 
-### 2. Interactive Coding Workspace
-A browser-based coding environment designed for hands-on practice.
+### 💻 2. Interactive Coding Workspace
 
 - Integrated Monaco code editor.
-- Support for Python, C++, Java, and JavaScript.
-- Remote code execution through OnlineCompiler.
-- Custom standard input.
-- Expected-output comparison with execution results.
-- Save and manage problem-specific solutions.
+- Support for Python, C, C++, Java, and JavaScript.
+- Remote code execution through OnlineCompiler API.
+- Custom program input.
+- Expected-output comparison.
+- Integrated problem-solving and note-taking environment.
 
-### 3. Smart Notebook
-A centralized knowledge-management system for coding practice.
+### 📝 3. Smart Notebook
 
-- Create notes for individual problems.
-- Automatically save notes.
-- Search and organize learning notes.
-- Edit and manage previously saved notes.
-- Access all notes from a dedicated notebook.
+- Create notes for individual coding problems.
+- Automatic note saving.
+- Maintain important concepts and solution approaches.
+- Access notes directly from the coding workspace.
 
-### 4. AI Revision Assistant
-An AI-powered revision system that helps learners retain technical knowledge.
+### 🧠 4. AI Revision Assistant
 
 - Generate summaries from saved notes.
-- Explain difficult concepts.
-- Create revision questions and quizzes.
-- Practice active recall.
+- Simplify difficult technical concepts.
+- Generate revision questions and quizzes.
+- Support active recall and knowledge reinforcement.
 - Receive feedback on answers.
 
-### 5. AI Teaching Partner
-An interactive learning experience based on the principle of learning by teaching.
+### 🎓 5. AI Teaching Partner
 
-- Explain technical concepts in your own words.
+- Explain concepts in your own words.
 - Interact with AI through contextual questions.
 - Identify gaps in conceptual understanding.
-- Receive feedback based on your explanations.
-- Strengthen knowledge through active learning.
+- Receive feedback on explanations.
+- Strengthen knowledge through learning by teaching.
 
-### 6. Learning Progress & History
-Monitor learning activity and maintain consistency.
+### 📚 6. My Notebook
+
+- Centralized collection of practiced coding problems.
+- Access notes associated with individual problems.
+- Search, edit, and manage saved notes.
+- Revisit previously learned concepts.
+
+### 📊 7. Learning Progress
 
 - Track coding problem progress.
+- Monitor learning activity.
 - View learning history.
-- Monitor completed and attempted problems.
-- Review previous learning activities.
+- Track attempted and completed problems.
 
 ---
 
-## Technology Stack
+## 📸 Application Screenshots
 
-| Layer | Technologies |
+Explore the LearnLoop interface and its key features.
+
+### 1. Dashboard
+
+The central dashboard provides an overview of the learner's activity and learning journey.
+
+<p align="center">
+  <img src="docs/screenshots/dashboard.png" alt="LearnLoop Dashboard" width="100%" />
+</p>
+
+### 2. Interactive Coding Workspace
+
+Practice coding with the problem description and Monaco code editor available side by side.
+
+<p align="center">
+  <img src="docs/screenshots/coding-workspace.png" alt="Interactive Coding Workspace" width="100%" />
+</p>
+
+### 3. Code Execution
+
+Write, execute, and validate code using the integrated code execution environment.
+
+<p align="center">
+  <img src="docs/screenshots/code-execution.png" alt="Code Execution and Output" width="100%" />
+</p>
+
+### 4. AI Coding Mentor
+
+Get contextual explanations, hints, code analysis, and guidance while solving programming problems.
+
+<p align="center">
+  <img src="docs/screenshots/ai-mentor.png" alt="AI Coding Mentor" width="100%" />
+</p>
+
+### 5. Smart Notes
+
+Save important concepts, approaches, and learning points directly inside the coding workspace.
+
+<p align="center">
+  <img src="docs/screenshots/smart-notes.png" alt="Smart Notes" width="100%" />
+</p>
+
+### 6. AI Teaching Partner
+
+Strengthen conceptual understanding by explaining topics to AI and receiving feedback.
+
+<p align="center">
+  <img src="docs/screenshots/teach-ai.png" alt="AI Teaching Partner" width="100%" />
+</p>
+
+### 7. My Notebook
+
+Access all practiced coding problems and their associated notes in one centralized place.
+
+<p align="center">
+  <img src="docs/screenshots/my-notebook.png" alt="My Notebook" width="100%" />
+</p>
+
+---
+
+## 🛠️ Tech Stack
+
+| Category | Technologies |
 |---|---|
 | Frontend | React, Vite, JavaScript |
-| UI & Styling | CSS, Lucide React |
+| Styling | CSS |
+| UI Components | Lucide React |
 | Code Editor | Monaco Editor |
 | Backend | Python, FastAPI |
-| Database | SQLAlchemy, SQLite, PostgreSQL |
+| Database | PostgreSQL, SQLite, SQLAlchemy |
 | AI Integration | Google Gemini, Groq |
 | Code Execution | OnlineCompiler API |
 | Authentication | JWT |
 | Database Migrations | Alembic |
 | Testing | Pytest, Vitest |
-| Deployment | Vercel, Render |
+| Deployment | Vercel, Render, Neon |
 | Version Control | Git, GitHub |
 
----
-
-## System Architecture
+## 🏗️ System Architecture
 
 ```text
-                 LEARNLOOP
-                     |
-          +----------+----------+
-          |                     |
-      Frontend              Backend API
-      React + Vite          FastAPI
-          |                     |
-          |          +----------+----------+
-          |          |          |          |
-          |        AI Layer  Database  Execution
-          |          |          |          |
-          |       Gemini      SQLite    OnlineCompiler
-          |       Groq        PostgreSQL
-          |                     |
-          +----------+----------+
-                     |
-              Learning Experience
+                     LEARNLOOP
+                         |
+                   React Frontend
+                      Vercel
+                         |
+                    FastAPI API
+                      Render
+                         |
+           +-------------+-------------+
+           |             |             |
+         AI Layer      Database     Code Runner
+           |             |             |
+        +--+--+       PostgreSQL   OnlineCompiler
+        |     |
+     Gemini  Groq
+    Primary  Fallback
 ```
 
-## Project Structure
+## 📂 Project Structure
 
 ```text
 LearnLoop/
@@ -135,7 +247,6 @@ LearnLoop/
 │   │   ├── models.py
 │   │   ├── schemas.py
 │   │   └── config.py
-│   │
 │   ├── migrations/
 │   ├── tests/
 │   └── requirements.txt
@@ -146,19 +257,24 @@ LearnLoop/
 │   │   ├── pages/
 │   │   ├── App.jsx
 │   │   └── api.js
-│   │
 │   ├── package.json
 │   └── vercel.json
 │
-├── scripts/
-├── e2e/
+├── docs/
+│   └── screenshots/
+│       ├── dashboard.png
+│       ├── coding-workspace.png
+│       ├── code-execution.png
+│       ├── ai-mentor.png
+│       ├── smart-notes.png
+│       ├── teach-ai.png
+│       └── my-notebook.png
+│
 ├── render.yaml
 └── start_learnloop.bat
 ```
 
----
-
-## Getting Started
+## ⚙️ Run Locally
 
 ### Prerequisites
 
@@ -166,14 +282,14 @@ LearnLoop/
 - Node.js and npm
 - Git
 
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/Archupola/LearnLoop.git
 cd LearnLoop
 ```
 
-### 2. Configure the Backend
+### 2. Configure environment variables
 
 Create the backend environment file:
 
@@ -181,72 +297,78 @@ Create the backend environment file:
 Copy-Item backend/.env.example backend/.env
 ```
 
-Configure the required environment variables in `backend/.env`, including the AI provider, authentication, database, and code execution settings.
+Configure the required AI provider credentials, database connection, JWT secret, and code execution API key.
 
-### 3. Install Dependencies and Start
+Refer to the `.env.example` files for the required configuration variables.
 
-On Windows, run the provided startup script:
+### 3. Start the application
+
+For Windows:
 
 ```powershell
 .\start_learnloop.bat
 ```
 
-The script prepares the application environment, installs dependencies, initializes the database, builds the frontend, and starts the backend server.
+### 4. Open the application
 
-### 4. Access the Application
+```text
+http://127.0.0.1:8000
+```
 
-Open your browser:
+## ☁️ Deployment
 
-**http://127.0.0.1:8000**
+LearnLoop is deployed using:
 
----
-
-## Environment Configuration
-
-The application uses environment-based configuration for:
-
-- AI provider credentials and model selection.
-- Authentication and JWT security.
-- Database connectivity.
-- CORS configuration.
-- Remote code execution.
-
-Refer to the provided `.env.example` files for the configuration variables and their descriptions.
-
-## Current Development Status
-
-| Feature | Status |
+| Component | Platform |
 |---|---|
-| User authentication | Implemented |
-| AI Coding Mentor | Implemented |
-| Coding workspace | Implemented |
-| Multi-language code execution | Implemented |
-| Manual expected-output comparison | Implemented |
-| Smart Notebook | Implemented |
-| AI Revision Assistant | Implemented |
-| AI Teaching Partner | Implemented |
-| Learning progress tracking | Implemented |
-| Production deployment | In progress |
+| Frontend | Vercel |
+| Backend API | Render |
+| PostgreSQL Database | Neon |
+| AI Services | Google Gemini and Groq |
+| Code Execution | OnlineCompiler API |
 
-## Future Enhancements
+Environment variables are configured separately for the frontend and backend. API keys and database credentials are never included in the repository.
 
-- Automated sample and hidden test-case evaluation.
-- Enhanced personalized learning recommendations.
-- More programming language support.
-- Advanced learning analytics.
-- Improved AI-powered knowledge assessment.
-- Additional collaborative learning capabilities.
+## 🔐 Security
+
+- JWT-based authentication.
+- Environment-based secret management.
+- Configurable CORS origins.
+- Backend API authentication.
+- Sensitive environment files excluded from version control.
+
+## 🗺️ Development Roadmap
+
+- [x] AI Coding Mentor
+- [x] Interactive Coding Workspace
+- [x] Multi-language code execution
+- [x] Smart Notebook
+- [x] AI Revision Assistant
+- [x] AI Teaching Partner
+- [x] Learning Progress Tracking
+- [x] Production deployment
+- [x] Live application testing
+- [ ] Automated sample test-case evaluation
+- [ ] Advanced personalized learning analytics
+
+## 👩‍💻 Author
+
+**Archana Pola**
+
+Computer Science and Engineering Student
+
+- GitHub: [@Archupola](https://github.com/Archupola)
+
+## 🤝 Contributions
+
+Suggestions, feedback, and contributions are welcome. Feel free to open an issue or submit a pull request.
+
+## 📄 License
+
+This project is currently available for educational and demonstration purposes. A formal open-source license can be added when the licensing terms are decided.
 
 ---
 
-## Vision
-
-LearnLoop is built around a simple belief:
-
-**True learning is not about finding the right answer. It is about understanding why it is right.**
-
-By bringing coding practice, AI mentorship, revision, and self-explanation together, LearnLoop aims to create a more effective and engaging approach to technical learning.
-
----
-
-**Built with a focus on learning, understanding, and continuous improvement.**
+<p align="center">
+  <strong>LearnLoop — Don't just solve problems. Understand them. 🚀</strong>
+</p>
